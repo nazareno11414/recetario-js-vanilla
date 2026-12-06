@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recetario</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="contenedor">
+      <!-- ============ CABECERA ============ -->
+      <header class="cabecera">
+        <div>
+          <p class="cabecera-kicker">Comidas de todo el mundo</p>
+          <h1 class="titulo">Recetario</h1>
+        </div>
+        <button type="button" class="btn-sorpresa" id="btn-sorpresa">
+          🎲 Sorprendeme
+        </button>
+      </header>
+
+      <!-- ============ FILTROS ============ -->
+      <form class="filtros" id="form-filtros">
+        <label for="input-busqueda" class="visually-hidden"
+          >Buscar receta</label
+        >
+        <input
+          type="search"
+          id="input-busqueda"
+          class="filtros-input"
+          placeholder="Buscar receta (en inglés: chicken, pasta, cake...)"
+          autocomplete="off"
+        />
+
+        <label for="select-categoria" class="visually-hidden">Categoría</label>
+        <!-- Las categorías las cargás vos desde la API (nivel 1) -->
+        <select id="select-categoria" class="filtros-select">
+          <option value="">Todas las categorías</option>
+        </select>
+
+        <button type="submit" class="filtros-btn" id="btn-buscar">
+          Buscar
+        </button>
+      </form>
+
+      <p class="resumen" id="resumen"></p>
+
+      <!-- ============ ESTADOS ============ -->
+      <p class="estado cargando" id="cargando" hidden>
+        <span class="spinner" aria-hidden="true"></span> Cargando...
+      </p>
+
+      <p class="estado error" id="error" role="alert" hidden>
+        No se encontraron recetas.
+      </p>
+
+      <!-- ============ GRILLA ============ -->
+      <ul class="grilla" id="grilla"></ul>
+    </main>
+
+    <!-- ============ DETALLE (modal) ============ -->
+    <!-- Hay UNO solo: mdReceta() le cambia el contenido, showModal() lo abre y close() lo cierra -->
+    <dialog class="detalle" id="detalle">
+      <button type="button" class="detalle-cerrar" id="btn-cerrar" aria-label="Cerrar">✕</button>
+
+      <img class="detalle-img" src="" alt="" />
+      <div class="detalle-cuerpo">
+        <div class="receta-tags">
+          <span class="tag"></span>
+          <span class="tag tag-pais"></span>
+        </div>
+        <h2 class="detalle-titulo"></h2>
+
+        <h3 class="detalle-subtitulo">Ingredientes</h3>
+        <ul class="ingredientes"></ul>
+
+        <h3 class="detalle-subtitulo">Preparación</h3>
+        <p class="instrucciones"></p>
+
+        <a class="detalle-video" href="" target="_blank" rel="noopener">▶ Ver video en YouTube</a>
+      </div>
+    </dialog>
+  </body>
+</html>
